@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Guide pratique de tolérance alimentaire et de confort digestif, disponible hors ligne.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Doux — Guide alimentaire</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#chercher" aria-label="Doux, accueil"><span class="brand-mark" aria-hidden="true">d</span><span>doux<span class="brand-dot">.</span></span></a>
+      <button id="offlineButton" class="offline-tag" type="button" aria-label="État du mode hors ligne"><span class="offline-dot"></span><span id="offlineText">Vérification…</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="view active" id="chercher" aria-labelledby="search-title">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">GUIDE ALIMENTAIRE</span>
+          <h1 id="search-title">Qu'est-ce que<br>je peux manger ?</h1>
+          <p>Un repère rapide pour les brûlures, la gastrite et les repas du quotidien.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="plate"><div class="rice"></div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div><div class="carrot"></div><div class="carrot carrot-two"></div></div></div>
+      </div>
+      <div class="search-panel">
+        <label class="sr-only" for="search">Rechercher un aliment ou un plat</label>
+        <div class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="Riz, poulet, chocolat, omelette…" enterkeyhint="search"><button id="clearSearch" class="clear-search" type="button" aria-label="Effacer la recherche" hidden>×</button></div>
+        <div id="quickSearch" class="quick-chips" aria-label="Recherches rapides"></div>
+      </div>
+      <div class="filter-head">
+        <div><h2 id="resultsHeading">Aliments courants</h2><p id="resultCount" aria-live="polite"></p></div>
+        <button id="showCategories" class="small-button" type="button" aria-expanded="false">Catégories <span aria-hidden="true">⌄</span></button>
+      </div>
+      <div id="categories" class="category-scroll" hidden></div>
+      <div class="status-tabs" aria-label="Filtrer par repère">
+        <button type="button" class="status-filter selected" data-status="all">Tous</button>
+        <button type="button" class="status-filter" data-status="soft"><span class="status-pip soft"></span> Plutôt doux</button>
+        <button type="button" class="status-filter" data-status="test"><span class="status-pip test"></span> À tester</button>
+        <button type="button" class="status-filter" data-status="trigger"><span class="status-pip trigger"></span> Déclencheur</button>
+      </div>
+      <p class="legend-note">Repères de tolérance, pas des aliments « autorisés » ou « interdits ».</p>
+      <div id="results" class="food-grid"></div>
+      <button id="loadMore" type="button" class="wide-button secondary" hidden>Afficher plus d'aliments</button>
+      <div class="tip-strip"><span>♥</span><p><strong>Ton corps a le dernier mot.</strong> Une mauvaise tolérance ne prouve pas une aggravation de la gastrite. Ne réduis pas inutilement ton alimentation.</p></div>
+    </section>
+    <section class="view" id="voyage" aria-labelledby="travel-title" hidden>
+      <div class="simple-heading"><span class="eyebrow">EN VOYAGE</span><h1 id="travel-title">Ton plateau repas</h1><p>Choisis dans ce qui est disponible, sans connexion ni besoin de connaître la recette exacte.</p></div>
+      <div class="travel-hero"><div><span class="travel-badge">✈</span><h2>À bord de l'avion</h2><p>Si tu hésites, commence par une préparation simple. Demande les sauces à part et bois régulièrement de l'eau plate.</p></div><div class="plane-symbol" aria-hidden="true">✈</div></div>
+      <div class="section-title"><h2>Compose ton repas</h2></div>
+      <div id="travelOptions" class="travel-options"></div>
+      <div class="surface meal-card" id="mealSummary">
+        <h2>Mes choix</h2><p id="mealEmpty">Appuie sur les aliments de ton plateau pour les comparer.</p><div id="mealList"></div>
+        <button id="clearMeal" class="small-button" type="button" hidden>Effacer les choix</button>
+      </div>
+      <div class="surface practical">
+        <h2>Préparer le départ</h2>
+        <ul><li>Prévois un en-cas que tu connais et tolères, dans le respect des règles de transport.</li><li>Mange lentement, fais des pauses et reste assis droit après le repas.</li><li>Ne te force pas à choisir un plat qui te gêne, mais évite de rester à jeun si une autre option te convient.</li><li>Teste l'application en mode avion avant de partir.</li></ul>
+        <button class="wide-button secondary" id="travelSearch" type="button">Rechercher un autre aliment</button>
+      </div>
+    </section>
+    <section class="view" id="reperes" aria-labelledby="personal-title" hidden>
+      <div class="simple-heading"><span class="eyebrow">MES REPÈRES</span><h1 id="personal-title">Ce qui me convient</h1><p>Retrouve tes favoris et les aliments que tu as déjà testés. Les observations restent sur ton appareil.</p></div>
+      <div id="personalStats" class="personal-stats"></div>
+      <div class="section-title"><h2>Mes favoris</h2></div><div id="favoriteList" class="food-grid"></div>
+      <div class="section-title"><h2>Mes observations</h2></div><div id="noteList" class="food-grid"></div>
+      <div class="surface"><h2>Mes données</h2><p>Les données ne sont pas envoyées à un serveur. Pense à en garder une copie si tu changes d'appareil.</p><div class="data-actions"><button type="button" class="small-button" id="exportData">Exporter</button><button type="button" class="small-button" id="importData">Importer</button><button type="button" class="small-button danger-text" id="resetData">Effacer</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div>
+    </section>
+    <section class="view" id="infos" aria-labelledby="info-title" hidden>
+      <div class="simple-heading"><span class="eyebrow">INFORMATIONS</span><h1 id="info-title">Bien utiliser Doux</h1><p>Une aide au choix des repas, qui ne remplace pas un suivi médical.</p></div>
+      <div class="surface offline-info"><h2>Mode hors ligne</h2><p id="offlineExplanation">L'application vérifie que tous les fichiers nécessaires sont enregistrés.</p><ol><li>Ouvre Doux avec une connexion.</li><li>Sur Safari (iPhone), touche Partager puis « Sur l'écran d'accueil ».</li><li>Ouvre Doux depuis l'icône, attends « Hors ligne prêt » et teste en mode avion.</li></ol><p>Si le navigateur efface son cache, reconnecte-toi avant ton voyage.</p><button class="wide-button secondary" id="retryOffline" type="button">Vérifier la disponibilité hors ligne</button></div>
+      <div class="surface"><h2>Comprendre les repères</h2><div class="explain-row"><span class="status-pill soft">Plutôt doux</span><p>Préparation généralement simple, peu grasse, sans acidité ni épices fortes. Aucune garantie individuelle.</p></div><div class="explain-row"><span class="status-pill test">À tester</span><p>Variable selon la recette, la portion, le lactose, les fibres et ta tolérance personnelle.</p></div><div class="explain-row"><span class="status-pill trigger">Déclencheur possible</span><p>Aliment souvent associé aux brûlures (gras, acidité, caféine, gaz ou épices). Ce n'est pas une interdiction.</p></div></div>
+      <div class="surface"><h2>Gastrite et H. pylori</h2><p>La gastrite a plusieurs causes. L'alimentation ne cause pas la plupart des gastrites et ne permet pas à elle seule d'éliminer H. pylori. Le traitement et le contrôle de l'éradication relèvent du médecin.</p><p>Les symptômes peuvent avoir plusieurs causes, dont le reflux. Les repères portent sur le confort digestif, pas sur la cicatrisation de la muqueuse ni sur l'infection.</p><p>Si tu as maigri sans le vouloir ou si tu as du mal à manger suffisamment, demande rapidement un avis médical. Une alimentation variée et suffisante est importante.</p></div>
+      <div class="surface urgent"><h2>Quand demander de l'aide</h2><p><strong>Urgence :</strong> vomissements de sang, selles noires goudronneuses, douleur soudaine et intense au ventre ou à la poitrine : appelle le 15 ou le 112 en France, ou préviens immédiatement l'équipage en vol.</p><p>Consulte rapidement si les vomissements persistent, si tu perds du poids involontairement, as des difficultés à avaler ou si les douleurs s'aggravent.</p></div>
+      <div class="surface"><h2>Sources médicales</h2><p>Ces références soutiennent les principes généraux, pas un classement scientifique de chaque produit du catalogue. Les fiches sont des estimations pratiques basées sur la préparation.</p>
+        <ul class="source-list"><li><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/gastritis-gastropathy/eating-diet-nutrition" target="_blank" rel="noopener noreferrer">NIDDK — Alimentation et gastrite</a><p>Rôle limité de l'alimentation dans la cause des gastrites.</p></li><li><a href="https://www.nhs.uk/conditions/gastritis/" target="_blank" rel="noopener noreferrer">NHS — Gastrite</a><p>Déclencheurs possibles et signes d'alerte.</p></li><li><a href="https://www.ameli.fr/assure/sante/themes/rgo-adulte/diagnostic-traitements" target="_blank" rel="noopener noreferrer">Assurance Maladie — Reflux de l'adulte</a><p>Repas, cuissons et repérage des déclencheurs.</p></li><li><a href="https://www.has-sante.fr/upload/docs/application/pdf/2021-08/fiche_memo_helicobacter_probabiliste_durees_antibiotherapies.pdf" target="_blank" rel="noopener noreferrer">HAS — Traitement de H. pylori</a><p>Traitement médical et contrôle de l'éradication.</p></li></ul><p class="muted small">Références consultées le 19 décembre 2026. Les pages sources nécessitent une connexion ; les repères et conseils restent disponibles hors ligne.</p></div>
+      <p class="app-footer">Doux · v1.0 · <span id="totalFoods"></span> aliments et préparations</p>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <div class="nav-inner">
+      <button class="nav-item active" data-tab="chercher" type="button"><span class="nav-icon icon-search" aria-hidden="true"></span><span>Chercher</span></button>
+      <button class="nav-item" data-tab="voyage" type="button"><span class="nav-icon" aria-hidden="true">✈</span><span>En voyage</span></button>
+      <button class="nav-item" data-tab="reperes" type="button"><span class="nav-icon" aria-hidden="true">♡</span><span>Mes repères</span></button>
+      <button class="nav-item" data-tab="infos" type="button"><span class="nav-icon info-icon" aria-hidden="true">i</span><span>Infos</span></button>
+    </div>
+  </nav>
+  <dialog id="foodDialog" class="food-dialog" aria-labelledby="dialogTitle"><div id="dialogBody"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="./foods.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
